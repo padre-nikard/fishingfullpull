@@ -1,0 +1,17 @@
+backend:
+  name: git-gateway
+  branch: main
+
+media_folder: "img/gallery"
+public_folder: "/img/gallery"
+
+collections:
+  - name: "gallery"
+    label: "Галерия"
+    folder: "content/gallery"
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    fields:
+      - { label: "Заглавие / Описание", name: "title", widget: "string" }
+      - { label: "Снимка", name: "image", widget: "image" }
+      - { label: "Дата", name: "date", widget: "datetime" }
