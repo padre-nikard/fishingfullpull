@@ -1,6 +1,6 @@
 (function () {
-    const candidates = ["img/logo.png", "img/logo.jpg", "img/logo.jpeg", "img/logo.webp"];
-
+    const candidates = ["/img/logo.png", "/img/logo.jpg", "/img/logo.jpeg", "/img/logo.webp", "img/logo.png"];
+    
     function resolveLogo(imgs, idx) {
         if (!imgs.length) return;
         const testImg = new Image();
