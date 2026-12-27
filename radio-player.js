@@ -1,10 +1,14 @@
 (function () {
   const STREAM_URL = "https://a1.vizitec.com:8001/powerfm.mp3";
   const STATION_NAME = "Power FM";
+  const VOL_KEY = "ffp_radio_vol";
+
+  const savedVol = Number(localStorage.getItem(VOL_KEY));
+  const initialVol = Number.isFinite(savedVol) && savedVol >= 0 && savedVol <= 1 ? savedVol : 0.7;
 
   const audio = new Audio();
   audio.preload = "none";
-  audio.volume = 0.7;
+  audio.volume = initialVol;
 
   const wrap = document.createElement("div");
   wrap.id = "ffp-radio-wrap";
@@ -14,7 +18,7 @@
         position: fixed;
         top: 12px;
         left: 12px;
-        z-index: 99999;
+        z-index: 2147483647;
         width: 235px;
         background: rgba(20, 22, 27, 0.94);
         backdrop-filter: blur(8px);
@@ -84,14 +88,15 @@
       <span class="ffp-radio-dot" id="ffp-dot"></span>
       <button type="button" class="ffp-radio-btn play" id="ffp-toggle">▶</button>
       <button type="button" class="ffp-radio-btn" id="ffp-stop">■</button>
-      <input type="range" class="ffp-radio-vol" id="ffp-vol" min="0" max="1" step="0.05" value="0.7" title="Звук">
+      <input type="range" class="ffp-radio-vol" id="ffp-vol" min="0" max="1" step="0.05" value="${initialVol}" title="Звук">
     </div>
     <div class="ffp-radio-marquee">
       <span class="ffp-radio-track" id="ffp-track">${STATION_NAME} • Готов за пускане</span>
     </div>
   `;
 
-  document.addEventListener("DOMContentLoaded", () => {
+  function mountPlayer() {
+    if (!document.body) return;
     if (!document.getElementById("ffp-radio-wrap")) {
       document.body.appendChild(wrap);
     }
@@ -101,6 +106,9 @@
     const volSlider = document.getElementById("ffp-vol");
     const dot = document.getElementById("ffp-dot");
     const track = document.getElementById("ffp-track");
+
+    if (!toggleBtn || toggleBtn.dataset.bound) return;
+    toggleBtn.dataset.bound = "1";
 
     function setState(playing, label) {
       toggleBtn.textContent = playing ? "⏸" : "▶";
@@ -114,7 +122,7 @@
         setState(false, "Пауза");
         return;
       }
-      audio.src = STREAM_URL;
+      if (!audio.src) audio.src = STREAM_URL;
       setState(false, "Свързване...");
       try {
         await audio.play();
@@ -132,37 +140,73 @@
     });
 
     volSlider.addEventListener("input", () => {
-      audio.volume = Number(volSlider.value);
+      const val = Number(volSlider.value);
+      audio.volume = val;
+      localStorage.setItem(VOL_KEY, String(val));
     });
+  }
 
-    document.addEventListener("click", async (e) => {
-      const link = e.target.closest("a[href]");
-      if (!link) return;
-      const href = link.getAttribute("href");
-      if (!href || href.startsWith("http") || href.startsWith("#") || href.includes("/admin")) return;
-      if (!href.endsWith(".html")) return;
-
-      e.preventDefault();
-      try {
-        const res = await fetch(href);
-        if (!res.ok) {
-          window.location.href = href;
-          return;
-        }
-        const html = await res.text();
-        const doc = new DOMParser().parseFromString(html, "text/html");
-        const newMain = doc.querySelector("main");
-        const curMain = document.querySelector("main");
-        if (newMain && curMain) {
-          curMain.innerHTML = newMain.innerHTML;
-          document.title = doc.title || document.title;
-          window.history.pushState({}, "", href);
-        } else {
-          window.location.href = href;
-        }
-      } catch (_) {
-        window.location.href = href;
+  async function navigateSpa(targetUrl, push = true) {
+    try {
+      const res = await fetch(targetUrl.toString(), { cache: "no-store" });
+      if (!res.ok) {
+        window.location.href = targetUrl.toString();
+        return;
       }
-    });
+      const html = await res.text();
+      const doc = new DOMParser().parseFromString(html, "text/html");
+      const newMain = doc.querySelector("main");
+      const curMain = document.querySelector("main");
+      if (!newMain || !curMain) {
+        window.location.href = targetUrl.toString();
+        return;
+      }
+
+      curMain.innerHTML = newMain.innerHTML;
+      document.title = doc.title || document.title;
+
+      // Преизпълнява inline скриптовете вътре в <main> (ако има такива, напр. за галерия/видеа)
+      curMain.querySelectorAll("script").forEach((oldScript) => {
+        const s = document.createElement("script");
+        for (const attr of oldScript.attributes) s.setAttribute(attr.name, attr.value);
+        s.textContent = oldScript.textContent;
+        oldScript.replaceWith(s);
+      });
+
+      if (push) {
+        window.history.pushState({}, "", targetUrl.pathname + targetUrl.search + targetUrl.hash);
+      }
+      mountPlayer();
+      window.scrollTo({ top: 0, behavior: "instant" });
+    } catch (_) {
+      window.location.href = targetUrl.toString();
+    }
+  }
+
+  document.addEventListener("click", (e) => {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    const link = e.target.closest("a[href]");
+    if (!link) return;
+    if (link.hasAttribute("download") || link.getAttribute("target") === "_blank") return;
+
+    const rawHref = link.getAttribute("href");
+    if (!rawHref || rawHref.startsWith("#") || rawHref.startsWith("mailto:") || rawHref.startsWith("tel:")) return;
+
+    const url = new URL(link.href, window.location.origin);
+    if (url.origin !== window.location.origin) return;
+    if (url.pathname.startsWith("/admin")) return;
+
+    e.preventDefault();
+    navigateSpa(url, true);
   });
+
+  window.addEventListener("popstate", () => {
+    navigateSpa(new URL(window.location.href), false);
+  });
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", mountPlayer);
+  } else {
+    mountPlayer();
+  }
 })();
