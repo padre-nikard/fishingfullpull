@@ -1,232 +1,276 @@
 <!DOCTYPE html>
 <html lang="bg">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Галерия | Fishing Full-Pull</title>
-    <link rel="stylesheet" href="style.css">
-    <link rel="icon" type="image/png" href="img/logo.png">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Галерия | Fishing Full-Pull</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .gallery-page {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 32px 20px 64px;
+    }
+    .gallery-page h1 {
+      margin: 0 0 20px;
+      font-size: 28px;
+      color: #f97316;
+    }
+    #cms-gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 18px;
+      align-items: start;
+    }
+    .gallery-card {
+      background: #171a21;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.18s ease, border-color 0.18s ease;
+    }
+    .gallery-card:hover {
+      transform: translateY(-3px);
+      border-color: #f97316;
+    }
+    .gallery-thumb-wrap {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      background: #0f1116;
+    }
+    .gallery-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .gallery-body {
+      padding: 12px 14px;
+    }
+    .gallery-date {
+      display: block;
+      font-size: 12px;
+      color: #9ca3af;
+      margin-bottom: 4px;
+    }
+    .gallery-title {
+      margin: 0;
+      font-size: 15px;
+      color: #f3f4f6;
+      line-height: 1.35;
+    }
+    .gallery-empty {
+      color: #9ca3af;
+      font-size: 15px;
+    }
+    #gallery-lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 2147483640;
+      background: rgba(0, 0, 0, 0.88);
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    #gallery-lightbox.open {
+      display: flex;
+    }
+    .lb-box {
+      position: relative;
+      max-width: 960px;
+      width: 100%;
+      background: #14171d;
+      border: 1px solid rgba(249, 115, 22, 0.5);
+      border-radius: 12px;
+      padding: 16px;
+      text-align: center;
+    }
+    .lb-box img {
+      max-width: 100%;
+      max-height: 75vh;
+      object-fit: contain;
+      border-radius: 8px;
+      display: block;
+      margin: 0 auto 12px;
+    }
+    .lb-title {
+      margin: 0 0 4px;
+      color: #fff;
+      font-size: 18px;
+    }
+    .lb-date {
+      color: #fb923c;
+      font-size: 13px;
+    }
+    .lb-close {
+      position: absolute;
+      top: 10px;
+      right: 12px;
+      background: #232730;
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 8px;
+      padding: 4px 10px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+  </style>
 </head>
 <body>
-    <header>
-        <div class="nav-container">
-            <a href="index.html" class="logo">
-                <img src="img/logo.png" alt="Fishing Full-Pull" class="nav-logo js-logo">
-                Fishing <span>Full-Pull</span>
-            </a>
-            <nav>
-                <ul>
-                    <li><a href="index.html">Начало</a></li>
-                    <li><a href="about.html">За мен и Екипировка</a></li>
-                    <li><a href="gallery.html" class="active">Галерия</a></li>
-                    <li><a href="videos.html">Видеа и Лайвове</a></li>
-                    <li><a href="contact.html">Контакти</a></li>
-                </ul>
-            </nav>
-        </div>
-    </header>
-
-    <main>
-        <h1 class="page-title">Снимкова <span>Галерия</span></h1>
-        <p class="page-subtitle">Кадри от водоемите, трофеите и природата.</p>
-
-        <div class="grid" id="cms-gallery">
-  <p>Зареждане на галерията...</p>
-</div>
-    </main>
-
-    <footer>
-        <p>© 2026 Fishing Full-Pull. Всички права запазени.</p>
-    </footer>
-    <script src="logo-loader.js"></script><div class="grid gallery-grid" id="cms-gallery">
-  <p>Зареждане на галерията...</p>
-</div>
-
-<style>
-  .gallery-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-    gap: 20px;
-    margin-top: 24px;
-  }
-  .gallery-card {
-    background: #16181d;
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    border-radius: 14px;
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
-    transition: transform 0.2s ease, border-color 0.2s ease;
-    cursor: pointer;
-  }
-  .gallery-card:hover {
-    transform: translateY(-4px);
-    border-color: #f97316;
-  }
-  .gallery-thumb-wrap {
-    aspect-ratio: 16 / 10;
-    overflow: hidden;
-    background: #0e1013;
-  }
-  .gallery-photo {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-  }
-  .gallery-body {
-    padding: 14px 16px 16px;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-  }
-  .gallery-date {
-    display: inline-block;
-    width: fit-content;
-    font-size: 12px;
-    font-weight: 600;
-    color: #fb923c;
-    background: rgba(249, 115, 22, 0.14);
-    border: 1px solid rgba(249, 115, 22, 0.35);
-    padding: 3px 10px;
-    border-radius: 999px;
-  }
-  .gallery-title {
-    margin: 0;
-    font-size: 16px;
-    font-weight: 600;
-    color: #f3f4f6;
-    line-height: 1.4;
-  }
-  .lightbox-backdrop {
-    position: fixed;
-    inset: 0;
-    background: rgba(0, 0, 0, 0.88);
-    display: none;
-    align-items: center;
-    justify-content: center;
-    padding: 24px;
-    z-index: 9999;
-  }
-  .lightbox-backdrop.open { display: flex; }
-  .lightbox-box {
-    max-width: 960px;
-    width: 100%;
-    background: #16181d;
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    border-radius: 14px;
-    overflow: hidden;
-  }
-  .lightbox-box img {
-    width: 100%;
-    max-height: 75vh;
-    object-fit: contain;
-    background: #090a0d;
-    display: block;
-  }
-  .lightbox-meta {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 12px;
-    padding: 14px 18px;
-    color: #f3f4f6;
-  }
-</style>
-
-<div class="lightbox-backdrop" id="gallery-lightbox" onclick="if(event.target===this)this.classList.remove('open')">
-  <div class="lightbox-box">
-    <img id="lb-img" src="" alt="">
-    <div class="lightbox-meta">
-      <div>
-        <div id="lb-date" class="gallery-date" style="margin-bottom:6px;"></div>
-        <div id="lb-title" style="font-weight:600;"></div>
-      </div>
-      <button type="button" onclick="document.getElementById('gallery-lightbox').classList.remove('open')" style="padding:8px 14px;border-radius:8px;border:0;background:#f97316;color:#fff;font-weight:600;cursor:pointer;">Затвори</button>
+  <header class="site-header">
+    <div class="nav-wrap">
+      <a href="index.html" class="brand">FISHING FULL-PULL</a>
+      <nav class="nav-links">
+        <a href="index.html">Начало</a>
+        <a href="about.html">За мен и Екипировка</a>
+        <a href="gallery.html" class="active">Галерия</a>
+        <a href="videos.html">Видеа и Лайфове</a>
+        <a href="contact.html">Контакти</a>
+      </nav>
     </div>
-  </div>
-</div>
+  </header>
 
-<script data-spa-reload>
-(async function loadGallery() {
-  const container = document.getElementById('cms-gallery');
-  const apiUrl = 'https://api.github.com/repos/padre-nikard/fishingfullpull/contents/content/gallery';
+  <main class="gallery-page">
+    <h1>Галерия</h1>
+    <div id="cms-gallery"></div>
 
-  const formatDateBg = (raw) => {
-    if (!raw) return '';
-    const d = new Date(raw);
-    if (Number.isNaN(d.getTime())) return raw;
-    return d.toLocaleDateString('bg-BG', { day: '2-digit', month: 'long', year: 'numeric' });
-  };
+    <div id="gallery-lightbox" aria-hidden="true">
+      <div class="lb-box">
+        <button type="button" class="lb-close" id="lb-close" aria-label="Затвори">✕</button>
+        <img id="lb-img" src="" alt="" />
+        <h2 class="lb-title" id="lb-title"></h2>
+        <span class="lb-date" id="lb-date"></span>
+      </div>
+    </div>
+  </main>
 
-  try {
-    const res = await fetch(apiUrl);
-    if (!res.ok) {
-      container.innerHTML = '<p>Още няма качени снимки в галерията.</p>';
-      return;
-    }
+  <script src="logo-loader.js"></script>
+  <script>
+    (function () {
+      const API_URL = "https://api.github.com/repos/padre-nikard/fishingfullpull/contents/content/gallery";
+      let isLoading = false;
 
-    const files = (await res.json()).filter(f => f.name.endsWith('.md'));
-    if (!files.length) {
-      container.innerHTML = '<p>Още няма качени снимки в галерията.</p>';
-      return;
-    }
+      function formatDateBg(raw) {
+        if (!raw) return "";
+        const d = new Date(raw);
+        if (Number.isNaN(d.getTime())) return raw;
+        return d.toLocaleDateString("bg-BG", { day: "2-digit", month: "long", year: "numeric" });
+      }
 
-    const items = await Promise.all(files.map(async file => {
-      const text = await fetch(file.download_url).then(r => r.text());
-      const getField = (name) => {
-        const match = text.match(new RegExp(`^${name}:\\s*(.+)$`, 'm'));
-        return match ? match[1].replace(/^["']|["']$/g, '').trim() : '';
-      };
-      return {
-        title: getField('title'),
-        image: getField('image'),
-        date: getField('date')
-      };
-    }));
+      function setupLightbox() {
+        const lb = document.getElementById("gallery-lightbox");
+        const closeBtn = document.getElementById("lb-close");
+        if (!lb || !closeBtn || lb.dataset.bound) return;
+        lb.dataset.bound = "1";
 
-    items.sort((a, b) => new Date(b.date) - new Date(a.date));
+        closeBtn.addEventListener("click", () => lb.classList.remove("open"));
+        lb.addEventListener("click", (e) => {
+          if (e.target === lb) lb.classList.remove("open");
+        });
+      }
 
-    container.innerHTML = '';
-    items.forEach(item => {
-      const card = document.createElement('article');
-      card.className = 'gallery-card';
-      const formattedDate = formatDateBg(item.date);
-      const imgSrc = item.image ? (item.image.startsWith('/') || item.image.startsWith('http') ? item.image : '/' + item.image) : '';
+      async function loadGallery() {
+        const container = document.getElementById("cms-gallery");
+        if (!container || isLoading) return;
 
-      card.innerHTML = `
-        <div class="gallery-thumb-wrap">
-          ${imgSrc ? `<img src="${imgSrc}" alt="${item.title || 'Снимка'}" class="gallery-photo" loading="lazy">` : ''}
-        </div>
-        <div class="gallery-body">
-          ${formattedDate ? `<span class="gallery-date">${formattedDate}</span>` : ''}
-          <h3 class="gallery-title">${item.title || 'Без заглавие'}</h3>
-        </div>
-      `;
+        isLoading = true;
+        setupLightbox();
+        container.innerHTML = '<p class="gallery-empty">Зареждане на галерията...</p>';
 
-      card.addEventListener('click', () => {
-        const lb = document.getElementById('gallery-lightbox');
-        document.getElementById('lb-img').src = imgSrc;
-        document.getElementById('lb-title').textContent = item.title || 'Без заглавие';
-        document.getElementById('lb-date').textContent = formattedDate;
-        document.getElementById('lb-date').style.display = formattedDate ? 'inline-block' : 'none';
-        lb.classList.add('open');
-      });
+        try {
+          const res = await fetch(API_URL, { cache: "no-store" });
+          if (!res.ok) {
+            container.innerHTML = '<p class="gallery-empty">Още няма качени снимки в галерията.</p>';
+            return;
+          }
 
-      container.appendChild(card);
-    });
-  } catch (err) {
-    container.innerHTML = '<p>Възникна грешка при зареждането на галерията.</p>';
-  }
-})();if (!window.__ffpGalleryBound) {
-    window.__ffpGalleryBound = true;
-    document.addEventListener("ffp:pagechange", (e) => {
-      if (e.detail && e.detail.pathname && e.detail.pathname.includes("gallery")) {
+          const files = (await res.json()).filter((f) => f.name && f.name.endsWith(".md"));
+          if (!files.length) {
+            container.innerHTML = '<p class="gallery-empty">Още няма качени снимки в галерията.</p>';
+            return;
+          }
+
+          const items = await Promise.all(
+            files.map(async (file) => {
+              const text = await fetch(file.download_url).then((r) => r.text());
+              const getField = (name) => {
+                const match = text.match(new RegExp(`^${name}:\\s*(.+)$`, "m"));
+                return match ? match[1].replace(/^["']|["']$/g, "").trim() : "";
+              };
+              return {
+                title: getField("title"),
+                image: getField("image"),
+                date: getField("date")
+              };
+            })
+          );
+
+          items.sort((a, b) => new Date(b.date) - new Date(a.date));
+          container.innerHTML = "";
+
+          items.forEach((item) => {
+            const card = document.createElement("article");
+            card.className = "gallery-card";
+
+            const formattedDate = formatDateBg(item.date);
+            const imgSrc = item.image
+              ? item.image.startsWith("/") || item.image.startsWith("http")
+                ? item.image
+                : "/" + item.image
+              : "";
+
+            card.innerHTML = `
+              <div class="gallery-thumb-wrap">
+                ${imgSrc ? `<img src="${imgSrc}" alt="${item.title || "Снимка"}" class="gallery-photo" loading="lazy" />` : ""}
+              </div>
+              <div class="gallery-body">
+                ${formattedDate ? `<span class="gallery-date">${formattedDate}</span>` : ""}
+                <h3 class="gallery-title">${item.title || "Без заглавие"}</h3>
+              </div>
+            `;
+
+            card.addEventListener("click", () => {
+              const lb = document.getElementById("gallery-lightbox");
+              const lbImg = document.getElementById("lb-img");
+              const lbTitle = document.getElementById("lb-title");
+              const lbDate = document.getElementById("lb-date");
+              if (!lb || !lbImg || !lbTitle || !lbDate) return;
+
+              lbImg.src = imgSrc;
+              lbTitle.textContent = item.title || "Без заглавие";
+              lbDate.textContent = formattedDate;
+              lbDate.style.display = formattedDate ? "inline-block" : "none";
+              lb.classList.add("open");
+            });
+
+            container.appendChild(card);
+          });
+        } catch (_) {
+          container.innerHTML = '<p class="gallery-empty">Възникна грешка при зареждането на галерията.</p>';
+        } finally {
+          isLoading = false;
+        }
+      }
+
+      if (!window.__ffpGalleryPageListener) {
+        window.__ffpGalleryPageListener = true;
+        document.addEventListener("ffp:pagechange", (e) => {
+          if (e.detail && e.detail.pathname && e.detail.pathname.includes("gallery")) {
+            loadGallery();
+          }
+        });
+      }
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", loadGallery, { once: true });
+      } else {
         loadGallery();
       }
-    });
-  }
-</script>
-    <script src="radio-player.js"></script>
+    })();
+  </script>
+  <script src="radio-player.js"></script>
 </body>
 </html>
