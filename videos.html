@@ -9,33 +9,111 @@
     .videos-page {
       max-width: 1200px;
       margin: 0 auto;
-      padding: 28px 20px 64px;
+      padding: 32px 20px 64px;
     }
     .videos-page h1 {
-      margin: 0 0 20px;
-      font-size: 28px;
+      margin: 0 0 8px;
+      font-size: 32px;
+      color: #ffffff;
+    }
+    .videos-page h1 span {
       color: #f97316;
+    }
+    .videos-subtitle {
+      margin: 0 0 28px;
+      color: #9ca3af;
+      font-size: 15px;
+    }
+    .socials-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+      margin-bottom: 44px;
+    }
+    @media (max-width: 768px) {
+      .socials-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    .social-card {
+      background: #14161b;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 14px;
+      padding: 24px 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+    }
+    .social-card h2 {
+      margin: 0 0 8px;
+      font-size: 20px;
+      color: #f97316;
+    }
+    .social-card p {
+      margin: 0;
+      color: #d1d5db;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    .social-btn {
+      display: inline-block;
+      background: #f97316;
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 14px;
+      padding: 10px 18px;
+      border-radius: 8px;
+      transition: background 0.15s ease;
+    }
+    .social-btn:hover {
+      background: #ea580c;
+    }
+    .latest-heading {
+      margin: 0 0 6px;
+      font-size: 28px;
+      color: #ffffff;
+    }
+    .latest-heading span {
+      color: #f97316;
+    }
+    .latest-subtitle {
+      margin: 0 0 22px;
+      color: #9ca3af;
+      font-size: 14px;
     }
     #yt-videos {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-      gap: 18px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+    @media (max-width: 960px) {
+      #yt-videos {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    @media (max-width: 640px) {
+      #yt-videos {
+        grid-template-columns: 1fr;
+      }
     }
     .video-card {
-      background: #171a21;
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 12px;
+      background: #14161b;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 14px;
       overflow: hidden;
       transition: transform 0.18s ease, border-color 0.18s ease;
     }
     .video-card:hover {
       transform: translateY(-3px);
-      border-color: #f97316;
+      border-color: rgba(249, 115, 22, 0.6);
     }
     .video-thumb {
       display: block;
       aspect-ratio: 16 / 9;
-      background: #0f1116;
+      background: #0d0f13;
       overflow: hidden;
     }
     .video-thumb img {
@@ -45,13 +123,13 @@
       display: block;
     }
     .video-body {
-      padding: 12px 14px;
+      padding: 14px 16px;
     }
     .video-date {
       display: block;
       font-size: 12px;
       color: #9ca3af;
-      margin-bottom: 4px;
+      margin-bottom: 6px;
     }
     .video-title {
       margin: 0;
@@ -65,24 +143,8 @@
     .video-title a:hover {
       color: #fb923c;
     }
-    .channel-box {
-      background: #171a21;
-      border: 1px solid rgba(249, 115, 22, 0.45);
-      border-radius: 12px;
-      padding: 20px;
-      color: #f3f4f6;
-    }
-    .channel-box a {
-      display: inline-block;
-      margin-top: 12px;
-      background: #f97316;
-      color: #fff;
-      padding: 10px 16px;
-      border-radius: 8px;
-      text-decoration: none;
-      font-weight: 700;
-    }
     .video-msg {
+      grid-column: 1 / -1;
       color: #9ca3af;
       font-size: 15px;
     }
@@ -103,7 +165,45 @@
   </header>
 
   <main class="videos-page">
-    <h1>Видеа и Лайфове</h1>
+    <h1>Видеа и <span>Лайфове</span></h1>
+    <p class="videos-subtitle">Последвай каналите, за да не пропускаш следващият кадър или излизане на живо.</p>
+
+    <section class="socials-grid" aria-label="Канали и общности">
+      <article class="social-card">
+        <div>
+          <h2>YouTube</h2>
+          <p>Пълни влогове от излетите, тестове на лодка, сонар и къмпинг екипировка.</p>
+        </div>
+        <a class="social-btn" href="https://www.youtube.com/channel/UCWXISbSGeJl49x7qVzIPyEA" target="_blank" rel="noopener">Към YouTube</a>
+      </article>
+
+      <article class="social-card">
+        <div>
+          <h2>Facebook</h2>
+          <p>Новини, снимки от деня, общност и анонси за предстоящи стриймове.</p>
+        </div>
+        <a class="social-btn" href="https://www.facebook.com" target="_blank" rel="noopener">Към групата</a>
+      </article>
+
+      <article class="social-card">
+        <div>
+          <h2>TikTok</h2>
+          <p>Кратки клипове, динамични моменти и стриймове на живо директно от язовира.</p>
+        </div>
+        <a class="social-btn" href="https://www.tiktok.com" target="_blank" rel="noopener">Към TikTok</a>
+      </article>
+
+      <article class="social-card">
+        <div>
+          <h2>Instagram</h2>
+          <p>Снимки, сторита и моменти зад кадър от всеки риболовен излет.</p>
+        </div>
+        <a class="social-btn" href="https://www.instagram.com" target="_blank" rel="noopener">Към Instagram</a>
+      </article>
+    </section>
+
+    <h2 class="latest-heading">Последни <span>Видеа</span></h2>
+    <p class="latest-subtitle">Обновява се автоматично от YouTube канала.</p>
     <div id="yt-videos"></div>
   </main>
 
@@ -113,32 +213,20 @@
       const CHANNEL_ID = "UCWXISbSGeJl49x7qVzIPyEA";
       const CHANNEL_URL = `https://www.youtube.com/channel/${CHANNEL_ID}`;
       const FEED_URL = `https://www.youtube.com/feeds/videos.xml?channel_id=${CHANNEL_ID}`;
-      const CACHE_KEY = "ffp_yt_videos_v2";
+      const CACHE_KEY = "ffp_yt_videos_v3";
       const CACHE_TTL = 15 * 60 * 1000;
       let busy = false;
 
-      function renderFallback(container) {
-        container.innerHTML = `
-          <div class="channel-box" style="grid-column: 1 / -1;">
-            <p>Всички нови видеа и лайфове от риболов са в официалния канал <strong>Fishing Full-Pull</strong>.</p>
-            <a href="${CHANNEL_URL}" target="_blank" rel="noopener">Отвори канала в YouTube</a>
-          </div>
-        `;
-      }
-
       function renderVideos(container, items) {
         if (!items || !items.length) {
-          renderFallback(container);
+          container.innerHTML = `<p class="video-msg">Видеата са налични в <a href="${CHANNEL_URL}" target="_blank" rel="noopener" style="color:#fb923c;">YouTube канала</a>.</p>`;
           return;
         }
         container.innerHTML = items
           .map((v) => {
-            const dateText = v.published
-              ? new Date(v.published).toLocaleDateString("bg-BG", {
-                  day: "2-digit",
-                  month: "long",
-                  year: "numeric"
-                })
+            const d = v.published ? new Date(v.published) : null;
+            const dateText = d && !Number.isNaN(d.getTime())
+              ? d.toLocaleDateString("bg-BG", { day: "2-digit", month: "long", year: "numeric" })
               : "";
             return `
               <article class="video-card">
@@ -155,51 +243,45 @@
           .join("");
       }
 
-      async function fetchFromRss2Json() {
-        const apiUrl = `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(FEED_URL)}`;
-        const res = await fetch(apiUrl, { cache: "no-store" });
-        if (!res.ok) throw new Error("rss2json");
-        const data = await res.json();
-        return (data.items || []).slice(0, 12).map((item) => {
-          const idMatch = (item.link || "").match(/(?:v=|shorts\/|live\/)([^&?/]+)/);
-          const vid = idMatch ? idMatch[1] : "";
-          return {
-            title: item.title || "Видео",
-            link: item.link || CHANNEL_URL,
-            published: item.pubDate || "",
-            thumb: vid ? `https://i.ytimg.com/vi/${vid}/hqdefault.jpg` : item.thumbnail || ""
-          };
-        });
-      }
-
-      async function loadVideos(force) {
+      async function loadVideos() {
         const container = document.getElementById("yt-videos");
         if (!container || busy) return;
 
-        if (!force) {
-          try {
-            const cachedRaw = sessionStorage.getItem(CACHE_KEY);
-            if (cachedRaw) {
-              const cached = JSON.parse(cachedRaw);
-              if (Date.now() - cached.ts < CACHE_TTL && Array.isArray(cached.items) && cached.items.length) {
-                renderVideos(container, cached.items);
-                return;
-              }
+        try {
+          const cachedRaw = sessionStorage.getItem(CACHE_KEY);
+          if (cachedRaw) {
+            const cached = JSON.parse(cachedRaw);
+            if (Date.now() - cached.ts < CACHE_TTL && Array.isArray(cached.items) && cached.items.length) {
+              renderVideos(container, cached.items);
+              return;
             }
-          } catch (_) {}
-        }
+          }
+        } catch (_) {}
 
         busy = true;
         container.innerHTML = '<p class="video-msg">Зареждане на видеата...</p>';
 
         try {
-          const items = await fetchFromRss2Json();
+          const apiUrl = `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(FEED_URL)}`;
+          const res = await fetch(apiUrl, { cache: "no-store" });
+          if (!res.ok) throw new Error("feed");
+          const data = await res.json();
+          const items = (data.items || []).slice(0, 9).map((item) => {
+            const match = (item.link || "").match(/(?:v=|shorts\/|live\/)([^&?/]+)/);
+            const vid = match ? match[1] : "";
+            return {
+              title: item.title || "Видео",
+              link: item.link || CHANNEL_URL,
+              published: item.pubDate || "",
+              thumb: vid ? `https://i.ytimg.com/vi/${vid}/hqdefault.jpg` : item.thumbnail || ""
+            };
+          });
           try {
             sessionStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), items }));
           } catch (_) {}
           renderVideos(container, items);
         } catch (_) {
-          renderFallback(container);
+          renderVideos(container, []);
         } finally {
           busy = false;
         }
@@ -209,15 +291,15 @@
         window.__ffpVideosBound = true;
         document.addEventListener("ffp:pagechange", (e) => {
           if (e.detail && e.detail.pathname && e.detail.pathname.includes("videos")) {
-            loadVideos(false);
+            loadVideos();
           }
         });
       }
 
       if (document.readyState === "loading") {
-        document.addEventListener("DOMContentLoaded", () => loadVideos(false), { once: true });
+        document.addEventListener("DOMContentLoaded", loadVideos, { once: true });
       } else {
-        loadVideos(false);
+        loadVideos();
       }
     })();
   </script>
