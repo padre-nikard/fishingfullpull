@@ -30,20 +30,52 @@
         <h1 class="page-title">Снимкова <span>Галерия</span></h1>
         <p class="page-subtitle">Кадри от водоемите, трофеите и природата.</p>
 
-        <div class="grid">
-            <div class="gallery-item">
-                <div class="gallery-placeholder">Място за снимка 1 (img/photo1.jpg)</div>
-                <div class="gallery-caption">Сутрешен изгрев от лодката</div>
-            </div>
-            <div class="gallery-item">
-                <div class="gallery-placeholder">Място за снимка 2 (img/photo2.jpg)</div>
-                <div class="gallery-caption">Първи удар за деня</div>
-            </div>
-            <div class="gallery-item">
-                <div class="gallery-placeholder">Място за снимка 3 (img/photo3.jpg)</div>
-                <div class="gallery-caption">Подготовка на лагера и соларния сетъп</div>
-            </div>
-        </div>
+       <div id="gallery-grid" class="grid"></div>
+        <script>
+          (async function () {
+            const grid = document.getElementById("gallery-grid");
+            if (!grid) return;
+
+            const fallbackItems = [
+              {
+                title: "Рема — Янтра",
+                image: "img/gallery/1000036915.jpg",
+                caption: "Архивен кадър от галерията"
+              },
+              {
+                title: "Преди много време",
+                image: "img/gallery/2020 09 03 4.jpg",
+                caption: "Архивен кадър от галерията"
+              }
+            ];
+
+            function renderCards(items) {
+              grid.innerHTML = items.map((item) => {
+                const title = item.title || "Кадър";
+                const src = encodeURI(item.image || "");
+                const caption = item.caption || "";
+                return `
+                  <div class="gallery-item">
+                    <img src="${src}" alt="${title}" loading="lazy"
+                         onerror="this.closest('.gallery-item').style.display='none';" />
+                    <div class="gallery-caption">${caption || title}</div>
+                  </div>
+                `;
+              }).join("");
+            }
+
+            try {
+              const res = await fetch("content/gallery/gallery.json", { cache: "no-store" });
+              if (!res.ok) return renderCards(fallbackItems);
+              const items = await res.json();
+              if (!Array.isArray(items) || !items.length) return renderCards(fallbackItems);
+              renderCards(items);
+            } catch (_) {
+              renderCards(fallbackItems);
+            }
+          })();
+        </script>
+        
     </main>
 
     <footer>
