@@ -80,7 +80,8 @@
         urls: ["https://radio.rn-tv.com:8000/;stream.mp3", "https://radio.rn-tv.com:8000/stream"]
       }
     };
-
+@media (max-width: 768px)
+    
     const params = new URLSearchParams(location.search);
     let currentId = STATIONS[params.get("station")] ? params.get("station") : (localStorage.getItem("ffp_radio_station") || "power");
     const audio = new Audio();
