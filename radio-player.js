@@ -62,6 +62,18 @@
     if (existing) existing.remove();
   }
 
+  function openRadioPopup() {
+  const stationId = localStorage.getItem("ffp_radio_station") || "power";
+  const vol = localStorage.getItem("ffp_radio_vol") || "0.7";
+  const url = `${window.location.origin}/radio-popup.html?station=${encodeURIComponent(stationId)}&vol=${encodeURIComponent(vol)}`;
+  const win = window.open(
+    url,
+    "ffp_radio_popup",
+    "width=330,height=230,resizable=yes,scrollbars=no,toolbar=no,menubar=no,location=no,status=no"
+  );
+  if (win) win.focus();
+}
+  
   function mountPlayer() {
     if (!document.body) return;
 
@@ -109,6 +121,7 @@
         <span class="ffp-radio-dot" id="ffp-dot"></span>
         <button type="button" class="ffp-radio-btn play" id="ffp-toggle">▶</button>
         <button type="button" class="ffp-radio-btn" id="ffp-stop">■</button>
+        <button type="button" class="ffp-radio-btn" id="ffp-popout" title="Отвори в отделен прозорец">⧉</button>
         <input type="range" class="ffp-radio-vol" id="ffp-vol" min="0" max="1" step="0.05" value="${audio.volume}" title="Звук">
       </div>
       <div class="ffp-radio-stations" id="ffp-stations">
@@ -183,7 +196,13 @@
       audio.load();
       setState(false, "Спряно");
     });
-
+const popoutBtn = document.getElementById("ffp-popout");
+if (popoutBtn) {
+  popoutBtn.addEventListener("click", () => {
+    audio.pause();
+    openRadioPopup();
+  });
+}
     volSlider.addEventListener("input", () => {
       const val = Number(volSlider.value);
       audio.volume = val;
