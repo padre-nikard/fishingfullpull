@@ -6,69 +6,10 @@
   <title>Видеа и Лайфове | Fishing Full-Pull</title>
   <link rel="stylesheet" href="style.css" />
   <style>
-    .videos-page {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 32px 20px 64px;
-    }
-    .videos-page h1 {
-      margin: 0 0 20px;
-      font-size: 28px;
-      color: #f97316;
-    }
-    #yt-videos {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-      gap: 18px;
-    }
-    .video-card {
-      background: #171a21;
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 12px;
-      overflow: hidden;
-      transition: transform 0.18s ease, border-color 0.18s ease;
-    }
-    .video-card:hover {
-      transform: translateY(-3px);
-      border-color: #f97316;
-    }
-    .video-thumb {
-      display: block;
-      aspect-ratio: 16 / 9;
-      background: #0f1116;
-      overflow: hidden;
-    }
-    .video-thumb img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-    .video-body {
-      padding: 12px 14px;
-    }
-    .video-date {
-      display: block;
-      font-size: 12px;
-      color: #9ca3af;
-      margin-bottom: 4px;
-    }
-    .video-title {
-      margin: 0;
-      font-size: 15px;
-      line-height: 1.35;
-    }
-    .video-title a {
-      color: #f3f4f6;
-      text-decoration: none;
-    }
-    .video-title a:hover {
-      color: #fb923c;
-    }
-    .video-msg {
-      color: #9ca3af;
-      font-size: 15px;
-    }
+    .videos-page { max-width: 1200px; margin: 0 auto; padding: 32px 20px 64px; }
+    .videos-page h1 { margin: 0 0 20px; font-size: 28px; color: #f97316; }
+    .channel-box { background: #171a21; border: 1px solid rgba(249,115,22,0.45); border-radius: 12px; padding: 20px; color: #f3f4f6; }
+    .channel-box a { display: inline-block; margin-top: 12px; background: #f97316; color: #fff; padding: 10px 16px; border-radius: 8px; text-decoration: none; font-weight: 700; }
   </style>
 </head>
 <body>
@@ -87,108 +28,13 @@
 
   <main class="videos-page">
     <h1>Видеа и Лайфове</h1>
-    <div id="yt-videos"></div>
+    <div class="channel-box">
+      <p>Всички нови видеа и лайфове от риболов са в официалния канал <strong>Fishing Full-Pull</strong>.</p>
+      <a href="https://www.youtube.com/@fishingfullpull" target="_blank" rel="noopener">Отвори канала в YouTube</a>
+    </div>
   </main>
 
   <script src="logo-loader.js"></script>
-  <script>
-    (function () {
-      const CHANNEL_HANDLE = "@fishingfullpull";
-      const RSS_URL = `https://www.youtube.com/feeds/videos.xml?channel_id=`;
-      const CACHE_KEY = "ffp_yt_videos_v1";
-      const CACHE_TTL = 15 * 60 * 1000;
-      let busy = false;
-
-      function renderVideos(container, items) {
-        if (!items || !items.length) {
-          container.innerHTML = `<p class="video-msg">Виж последните клипове в <a href="https://www.youtube.com/${CHANNEL_HANDLE}" target="_blank" rel="noopener">YouTube канала</a>.</p>`;
-          return;
-        }
-        container.innerHTML = items
-          .map((v) => {
-            const dateText = v.published
-              ? new Date(v.published).toLocaleDateString("bg-BG", {
-                  day: "2-digit",
-                  month: "long",
-                  year: "numeric"
-                })
-              : "";
-            return `
-              <article class="video-card">
-                <a class="video-thumb" href="${v.link}" target="_blank" rel="noopener">
-                  <img src="${v.thumb}" alt="${v.title}" loading="lazy" />
-                </a>
-                <div class="video-body">
-                  ${dateText ? `<span class="video-date">${dateText}</span>` : ""}
-                  <h3 class="video-title"><a href="${v.link}" target="_blank" rel="noopener">${v.title}</a></h3>
-                </div>
-              </article>
-            `;
-          })
-          .join("");
-      }
-
-      async function loadVideos() {
-        const container = document.getElementById("yt-videos");
-        if (!container || busy) return;
-
-        try {
-          const cachedRaw = sessionStorage.getItem(CACHE_KEY);
-          if (cachedRaw) {
-            const cached = JSON.parse(cachedRaw);
-            if (Date.now() - cached.ts < CACHE_TTL && Array.isArray(cached.items)) {
-              renderVideos(container, cached.items);
-              return;
-            }
-          }
-        } catch (_) {}
-
-        busy = true;
-        container.innerHTML = '<p class="video-msg">Зареждане на видеата...</p>';
-
-        try {
-          const feedUrl = encodeURIComponent(`https://www.youtube.com/feeds/videos.xml?user=${CHANNEL_HANDLE.replace("@", "")}`);
-          const apiUrl = `https://api.rss2json.com/v1/api.json?rss_url=${feedUrl}`;
-          const res = await fetch(apiUrl, { cache: "no-store" });
-          if (!res.ok) throw new Error("feed");
-          const data = await res.json();
-          const items = (data.items || []).slice(0, 12).map((item) => {
-            const idMatch = (item.link || "").match(/v=([^&]+)/);
-            const vid = idMatch ? idMatch[1] : "";
-            return {
-              title: item.title || "Видео",
-              link: item.link || `https://www.youtube.com/${CHANNEL_HANDLE}`,
-              published: item.pubDate || "",
-              thumb: vid ? `https://i.ytimg.com/vi/${vid}/hqdefault.jpg` : item.thumbnail || ""
-            };
-          });
-          try {
-            sessionStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), items }));
-          } catch (_) {}
-          renderVideos(container, items);
-        } catch (_) {
-          renderVideos(container, []);
-        } finally {
-          busy = false;
-        }
-      }
-
-      if (!window.__ffpVideosBound) {
-        window.__ffpVideosBound = true;
-        document.addEventListener("ffp:pagechange", (e) => {
-          if (e.detail && e.detail.pathname && e.detail.pathname.includes("videos")) {
-            loadVideos();
-          }
-        });
-      }
-
-      if (document.readyState === "loading") {
-        document.addEventListener("DOMContentLoaded", loadVideos, { once: true });
-      } else {
-        loadVideos();
-      }
-    })();
-  </script>
   <script src="radio-player.js"></script>
 </body>
 </html>
