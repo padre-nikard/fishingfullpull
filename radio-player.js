@@ -103,7 +103,25 @@
           box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
           font-family: system-ui, -apple-system, sans-serif;
           color: #f3f4f6;
+          @media (max-width: 768px) {
+  #ffp-radio-wrap {
+    position: relative;
+    top: auto;
+    left: auto;
+    width: calc(100% - 24px);
+    margin: 8px auto 10px;
+    z-index: 20;
+    padding: 6px 8px;
+  }
+  .ffp-radio-stations {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .ffp-radio-vol {
+    width: 58px;
+  }
+}
         }
+        @media (max-width: 768px) { ... }
         .ffp-radio-top { display: flex; align-items: center; gap: 6px; }
         .ffp-radio-dot { width: 7px; height: 7px; border-radius: 50%; background: #6b7280; flex-shrink: 0; }
         .ffp-radio-dot.live { background: #f97316; box-shadow: 0 0 8px #f97316; }
