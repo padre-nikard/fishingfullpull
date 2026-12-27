@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fishing Full-Pull Радио</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 14px;
+      background: #14161b;
+      color: #f3f4f6;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+    .top { display: flex; align-items: center; gap: 8px; }
+    .dot { width: 9px; height: 9px; border-radius: 50%; background: #6b7280; }
+    .dot.live { background: #f97316; box-shadow: 0 0 8px #f97316; }
+    button.ctrl {
+      border: 1px solid rgba(255,255,255,0.16);
+      background: #232730;
+      color: #fff;
+      border-radius: 7px;
+      padding: 6px 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    button.play { background: #f97316; border-color: #f97316; }
+    input[type="range"] { flex: 1; accent-color: #f97316; cursor: pointer; }
+    .stations {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      margin-top: 12px;
+    }
+    .st {
+      border: 1px solid rgba(255,255,255,0.14);
+      background: #1b1f27;
+      color: #d1d5db;
+      border-radius: 7px;
+      padding: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .st.active { border-color: #f97316; color: #fb923c; background: rgba(249,115,22,0.2); }
+    .status {
+      margin-top: 12px;
+      font-size: 12px;
+      color: #fb923c;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+  </style>
+</head>
+<body>
+  <div class="top">
+    <span class="dot" id="dot"></span>
+    <button class="ctrl play" id="toggle" type="button">▶</button>
+    <button class="ctrl" id="stop" type="button">■</button>
+    <input id="vol" type="range" min="0" max="1" step="0.05" value="0.7" />
+  </div>
+  <div class="stations" id="stations">
+    <button class="st" data-id="power" type="button">POWER</button>
+    <button class="st" data-id="auto" type="button">AUTO</button>
+    <button class="st" data-id="mixx" type="button">MIXX</button>
+    <button class="st" data-id="maya" type="button">MAYA</button>
+  </div>
+  <div class="status" id="status">Готов за пускане</div>
+
+  <script>
+    const STATIONS = {
+      power: { name: "Power FM", urls: ["https://a1.vizitec.com:8001/powerfm.mp3"] },
+      auto: { name: "Авторадио", urls: ["https://listen.radioking.com/radio/454916/stream/524027"] },
+      mixx: { name: "Радио Микс", urls: ["https://radio.comnet.bg:12301/radio-mixx.mp3"] },
+      maya: {
+        name: "Радио Maya",
+        pls: "https://radio.rn-tv.com:8000/listen.pls?sid=1",
+        urls: ["https://radio.rn-tv.com:8000/;stream.mp3", "https://radio.rn-tv.com:8000/stream"]
+      }
+    };
+
+    const params = new URLSearchParams(location.search);
+    let currentId = STATIONS[params.get("station")] ? params.get("station") : (localStorage.getItem("ffp_radio_station") || "power");
+    const audio = new Audio();
+    audio.preload = "none";
+
+    const volEl = document.getElementById("vol");
+    const startVol = Number(params.get("vol") || localStorage.getItem("ffp_radio_vol") || 0.7);
+    audio.volume = Number.isFinite(startVol) ? Math.min(1, Math.max(0, startVol)) : 0.7;
+    volEl.value = audio.volume;
+
+    const dot = document.getElementById("dot");
+    const toggle = document.getElementById("toggle");
+    const stopBtn = document.getElementById("stop");
+    const statusEl = document.getElementById("status");
+    const btns = Array.from(document.querySelectorAll(".st"));
+
+    function syncUI(playing, msg) {
+      btns.forEach((b) => b.classList.toggle("active", b.dataset.id === currentId));
+      toggle.textContent = playing ? "⏸" : "▶";
+      dot.classList.toggle("live", playing);
+      statusEl.textContent = `${STATIONS[currentId].name} • ${msg}`;
+    }
+
+    async function getUrls(id) {
+      const s = STATIONS[id];
+      const list = [];
+      if (s.pls) {
+        try {
+          const txt = await fetch(s.pls, { cache: "no-store" }).then((r) => r.text());
+          const m = txt.match(/^File\d+\s*=\s*(.+)$/im);
+          if (m && m[1]) list.push(m[1].trim().replace(/^http:\/\//i, "https://"));
+        } catch (_) {}
+      }
+      return [...new Set([...list, ...s.urls])];
+    }
+
+    async function playStation(id) {
+      currentId = id;
+      localStorage.setItem("ffp_radio_station", id);
+      audio.pause();
+      syncUI(false, "Свързване...");
+      const urls = await getUrls(id);
+      for (const u of urls) {
+        audio.src = u;
+        audio.load();
+        try {
+          await audio.play();
+          syncUI(true, "В ефир");
+          return;
+        } catch (_) {}
+      }
+      syncUI(false, "Недостъпен стрийм");
+    }
+
+    btns.forEach((b) => b.addEventListener("click", () => playStation(b.dataset.id)));
+    toggle.addEventListener("click", async () => {
+      if (!audio.paused) {
+        audio.pause();
+        syncUI(false, "Пауза");
+        return;
+      }
+      if (!audio.src) return playStation(currentId);
+      try {
+        await audio.play();
+        syncUI(true, "В ефир");
+      } catch (_) {
+        playStation(currentId);
+      }
+    });
+    stopBtn.addEventListener("click", () => {
+      audio.pause();
+      audio.removeAttribute("src");
+      audio.load();
+      syncUI(false, "Спряно");
+    });
+    volEl.addEventListener("input", () => {
+      audio.volume = Number(volEl.value);
+      localStorage.setItem("ffp_radio_vol", String(audio.volume));
+    });
+
+    playStation(currentId);
+  </script>
+</body>
+</html>
