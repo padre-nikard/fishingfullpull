@@ -9,7 +9,7 @@
     .videos-page {
       max-width: 1200px;
       margin: 0 auto;
-      padding: 32px 20px 64px;
+      padding: 28px 20px 64px;
     }
     .videos-page h1 {
       margin: 0 0 20px;
@@ -172,20 +172,22 @@
         });
       }
 
-      async function loadVideos() {
+      async function loadVideos(force) {
         const container = document.getElementById("yt-videos");
         if (!container || busy) return;
 
-        try {
-          const cachedRaw = sessionStorage.getItem(CACHE_KEY);
-          if (cachedRaw) {
-            const cached = JSON.parse(cachedRaw);
-            if (Date.now() - cached.ts < CACHE_TTL && Array.isArray(cached.items) && cached.items.length) {
-              renderVideos(container, cached.items);
-              return;
+        if (!force) {
+          try {
+            const cachedRaw = sessionStorage.getItem(CACHE_KEY);
+            if (cachedRaw) {
+              const cached = JSON.parse(cachedRaw);
+              if (Date.now() - cached.ts < CACHE_TTL && Array.isArray(cached.items) && cached.items.length) {
+                renderVideos(container, cached.items);
+                return;
+              }
             }
-          }
-        } catch (_) {}
+          } catch (_) {}
+        }
 
         busy = true;
         container.innerHTML = '<p class="video-msg">Зареждане на видеата...</p>';
@@ -207,15 +209,15 @@
         window.__ffpVideosBound = true;
         document.addEventListener("ffp:pagechange", (e) => {
           if (e.detail && e.detail.pathname && e.detail.pathname.includes("videos")) {
-            loadVideos();
+            loadVideos(false);
           }
         });
       }
 
       if (document.readyState === "loading") {
-        document.addEventListener("DOMContentLoaded", loadVideos, { once: true });
+        document.addEventListener("DOMContentLoaded", () => loadVideos(false), { once: true });
       } else {
-        loadVideos();
+        loadVideos(false);
       }
     })();
   </script>
