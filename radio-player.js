@@ -298,6 +298,18 @@
         oldScript.replaceWith(s);
       });
 
+      doc.querySelectorAll("script[data-spa-reload]").forEach((oldScript) => {
+  const s = document.createElement("script");
+  for (const attr of oldScript.attributes) {
+    s.setAttribute(attr.name, attr.value);
+  }
+  s.textContent = oldScript.textContent;
+  document.body.appendChild(s);
+});
+
+document.dispatchEvent(new CustomEvent("ffp:pagechange", {
+  detail: { pathname: targetUrl.pathname }
+}));
       if (push) {
         window.history.pushState({}, "", targetUrl.pathname + targetUrl.search + targetUrl.hash);
       }
