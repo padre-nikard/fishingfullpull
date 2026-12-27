@@ -1,97 +1,194 @@
 <!DOCTYPE html>
 <html lang="bg">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Видеа и Лайфове | Fishing Full-Pull</title>
-    <link rel="stylesheet" href="style.css">
-    <link rel="icon" type="image/png" href="img/logo.png">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Видеа и Лайфове | Fishing Full-Pull</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .videos-page {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 32px 20px 64px;
+    }
+    .videos-page h1 {
+      margin: 0 0 20px;
+      font-size: 28px;
+      color: #f97316;
+    }
+    #yt-videos {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 18px;
+    }
+    .video-card {
+      background: #171a21;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      overflow: hidden;
+      transition: transform 0.18s ease, border-color 0.18s ease;
+    }
+    .video-card:hover {
+      transform: translateY(-3px);
+      border-color: #f97316;
+    }
+    .video-thumb {
+      display: block;
+      aspect-ratio: 16 / 9;
+      background: #0f1116;
+      overflow: hidden;
+    }
+    .video-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .video-body {
+      padding: 12px 14px;
+    }
+    .video-date {
+      display: block;
+      font-size: 12px;
+      color: #9ca3af;
+      margin-bottom: 4px;
+    }
+    .video-title {
+      margin: 0;
+      font-size: 15px;
+      line-height: 1.35;
+    }
+    .video-title a {
+      color: #f3f4f6;
+      text-decoration: none;
+    }
+    .video-title a:hover {
+      color: #fb923c;
+    }
+    .video-msg {
+      color: #9ca3af;
+      font-size: 15px;
+    }
+  </style>
 </head>
 <body>
-    <header>
-        <div class="nav-container">
-            <a href="index.html" class="logo">
-                <img src="img/logo.png" alt="Fishing Full-Pull" class="nav-logo js-logo">
-                Fishing <span>Full-Pull</span>
-            </a>
-            <nav>
-                <ul>
-                    <li><a href="index.html">Начало</a></li>
-                    <li><a href="about.html">За мен и Екипировка</a></li>
-                    <li><a href="gallery.html">Галерия</a></li>
-                    <li><a href="videos.html" class="active">Видеа и Лайфове</a></li>
-                    <li><a href="contact.html">Контакти</a></li>
-                </ul>
-            </nav>
-        </div>
-    </header>
+  <header class="site-header">
+    <div class="nav-wrap">
+      <a href="index.html" class="brand">FISHING FULL-PULL</a>
+      <nav class="nav-links">
+        <a href="index.html">Начало</a>
+        <a href="about.html">За мен и Екипировка</a>
+        <a href="gallery.html">Галерия</a>
+        <a href="videos.html" class="active">Видеа и Лайфове</a>
+        <a href="contact.html">Контакти</a>
+      </nav>
+    </div>
+  </header>
 
-    <main>
-        <h1 class="page-title">Видеа и <span>Лайфове</span></h1>
-        <p class="page-subtitle">Последвай каналите, за да не пропускаш следващият кадър или излизане на живо.</p>
+  <main class="videos-page">
+    <h1>Видеа и Лайфове</h1>
+    <div id="yt-videos"></div>
+  </main>
 
-        <div class="grid grid-4">
-            <div class="card">
-                <h3>YouTube</h3>
-                <p>Пълни влогове от излетите, тестове на лодка, сонар и къмпинг екипировка.</p><br>
-                <a href="https://www.youtube.com/@fishingfullpull" target="_blank" rel="noopener noreferrer" class="btn">Към YouTube</a>
-            </div>
-            <div class="card">
-                <h3>Facebook</h3>
-                <p>Новини, снимки от деня, общност и анонси за предстоящи стриймове.</p><br>
-                <a href="https://www.facebook.com/groups/3502159856721413/" target="_blank" rel="noopener noreferrer" class="btn">Към групата</a>
-            </div>
-            <div class="card">
-                <h3>TikTok</h3>
-                <p>Кратки клипове, динамични моменти и стриймове на живо директно от язовира.</p><br>
-                <a href="https://www.tiktok.com/@fishingfullpull" target="_blank" rel="noopener noreferrer" class="btn">Към TikTok</a>
-            </div>
-            <div class="card">
-                <h3>Instagram</h3>
-                <p>Снимки, сторита и моменти зад кадър от всеки риболовен излет.</p><br>
-                <a href="https://www.instagram.com/fishingfullpull/" target="_blank" rel="noopener noreferrer" class="btn">Към Instagram</a>
-            </div>
-        </div>
+  <script src="logo-loader.js"></script>
+  <script>
+    (function () {
+      const CHANNEL_HANDLE = "@fishingfullpull";
+      const RSS_URL = `https://www.youtube.com/feeds/videos.xml?channel_id=`;
+      const CACHE_KEY = "ffp_yt_videos_v1";
+      const CACHE_TTL = 15 * 60 * 1000;
+      let busy = false;
 
-        <h2 class="page-title" style="margin-top: 3rem;">Последни <span>Видеа</span></h2>
-        <p class="page-subtitle">Обновява се автоматично от YouTube канала.</p>
+      function renderVideos(container, items) {
+        if (!items || !items.length) {
+          container.innerHTML = `<p class="video-msg">Виж последните клипове в <a href="https://www.youtube.com/${CHANNEL_HANDLE}" target="_blank" rel="noopener">YouTube канала</a>.</p>`;
+          return;
+        }
+        container.innerHTML = items
+          .map((v) => {
+            const dateText = v.published
+              ? new Date(v.published).toLocaleDateString("bg-BG", {
+                  day: "2-digit",
+                  month: "long",
+                  year: "numeric"
+                })
+              : "";
+            return `
+              <article class="video-card">
+                <a class="video-thumb" href="${v.link}" target="_blank" rel="noopener">
+                  <img src="${v.thumb}" alt="${v.title}" loading="lazy" />
+                </a>
+                <div class="video-body">
+                  ${dateText ? `<span class="video-date">${dateText}</span>` : ""}
+                  <h3 class="video-title"><a href="${v.link}" target="_blank" rel="noopener">${v.title}</a></h3>
+                </div>
+              </article>
+            `;
+          })
+          .join("");
+      }
 
-        <div class="grid" id="yt-videos">
-            <p style="color: var(--text-muted);">Зареждане на видеата...</p>
-        </div>
-    </main>
+      async function loadVideos() {
+        const container = document.getElementById("yt-videos");
+        if (!container || busy) return;
 
-    <footer>
-        <p>© 2026 Fishing Full-Pull. Всички права запазени.</p>
-    </footer>
+        try {
+          const cachedRaw = sessionStorage.getItem(CACHE_KEY);
+          if (cachedRaw) {
+            const cached = JSON.parse(cachedRaw);
+            if (Date.now() - cached.ts < CACHE_TTL && Array.isArray(cached.items)) {
+              renderVideos(container, cached.items);
+              return;
+            }
+          }
+        } catch (_) {}
 
-    <script src="logo-loader.js"></script>
-    <script>
-        const CHANNEL_ID = "UCWXISbSGeJl49x7qVzIPyEA";
-        const rssUrl = `https://www.youtube.com/feeds/videos.xml?channel_id=${CHANNEL_ID}`;
-        const apiUrl = `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(rssUrl)}`;
+        busy = true;
+        container.innerHTML = '<p class="video-msg">Зареждане на видеата...</p>';
 
-        fetch(apiUrl)
-            .then(res => res.json())
-            .then(data => {
-                const container = document.getElementById("yt-videos");
-                container.innerHTML = "";
-                data.items.slice(0, 6).forEach(video => {
-                    const videoId = video.guid.split(":")[2];
-                    const thumb = `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`;
-                    container.innerHTML += `
-                        <a href="${video.link}" target="_blank" rel="noopener noreferrer" class="gallery-item" style="text-decoration: none; color: inherit;">
-                            <img src="${thumb}" alt="${video.title}">
-                            <div class="gallery-caption"><strong>${video.title}</strong></div>
-                        </a>
-                    `;
-                });
-            })
-            .catch(() => {
-                document.getElementById("yt-videos").innerHTML =
-                    '<p style="color: var(--text-muted);">Видеата не можаха да се заредят в момента. <a href="https://www.youtube.com/@fishingfullpull" target="_blank" style="color: var(--accent);">Виж ги директно в YouTube</a>.</p>';
-            });
-    </script>
-    <script src="radio-player.js"></script>
+        try {
+          const feedUrl = encodeURIComponent(`https://www.youtube.com/feeds/videos.xml?user=${CHANNEL_HANDLE.replace("@", "")}`);
+          const apiUrl = `https://api.rss2json.com/v1/api.json?rss_url=${feedUrl}`;
+          const res = await fetch(apiUrl, { cache: "no-store" });
+          if (!res.ok) throw new Error("feed");
+          const data = await res.json();
+          const items = (data.items || []).slice(0, 12).map((item) => {
+            const idMatch = (item.link || "").match(/v=([^&]+)/);
+            const vid = idMatch ? idMatch[1] : "";
+            return {
+              title: item.title || "Видео",
+              link: item.link || `https://www.youtube.com/${CHANNEL_HANDLE}`,
+              published: item.pubDate || "",
+              thumb: vid ? `https://i.ytimg.com/vi/${vid}/hqdefault.jpg` : item.thumbnail || ""
+            };
+          });
+          try {
+            sessionStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), items }));
+          } catch (_) {}
+          renderVideos(container, items);
+        } catch (_) {
+          renderVideos(container, []);
+        } finally {
+          busy = false;
+        }
+      }
+
+      if (!window.__ffpVideosBound) {
+        window.__ffpVideosBound = true;
+        document.addEventListener("ffp:pagechange", (e) => {
+          if (e.detail && e.detail.pathname && e.detail.pathname.includes("videos")) {
+            loadVideos();
+          }
+        });
+      }
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", loadVideos, { once: true });
+      } else {
+        loadVideos();
+      }
+    })();
+  </script>
+  <script src="radio-player.js"></script>
 </body>
 </html>
