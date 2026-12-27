@@ -147,7 +147,7 @@
   </div>
 </div>
 
-<script>
+<script data-spa-reload>
 (async function loadGallery() {
   const container = document.getElementById('cms-gallery');
   const apiUrl = 'https://api.github.com/repos/padre-nikard/fishingfullpull/contents/content/gallery';
@@ -218,7 +218,14 @@
   } catch (err) {
     container.innerHTML = '<p>Възникна грешка при зареждането на галерията.</p>';
   }
-})();
+})();if (!window.__ffpGalleryBound) {
+    window.__ffpGalleryBound = true;
+    document.addEventListener("ffp:pagechange", (e) => {
+      if (e.detail && e.detail.pathname && e.detail.pathname.includes("gallery")) {
+        loadGallery();
+      }
+    });
+  }
 </script>
     <script src="radio-player.js"></script>
 </body>
