@@ -44,59 +44,11 @@
                 <div class="gallery-caption">Подготовка на лагера и соларния сетъп</div>
             </div>
         </div>
-        <div class="grid" id="cms-gallery">
-  <p>Зареждане на галерията...</p>
-</div>
     </main>
 
     <footer>
         <p>© 2026 Fishing Full-Pull. Всички права запазени.</p>
     </footer>
     <script src="logo-loader.js"></script>
-    <script src="logo-loader.js"></script><script>
-(async function loadGallery() {
-  const container = document.getElementById('cms-gallery');
-  const apiUrl = 'https://api.github.com/repos/padre-nikard/fishingfullpull/contents/content/gallery';
-
-  try {
-    const res = await fetch(apiUrl);
-    if (!res.ok) {
-      container.innerHTML = '<p>Още няма качени снимки в галерията.</p>';
-      return;
-    }
-
-    const files = (await res.json()).filter(f => f.name.endsWith('.md'));
-    if (!files.length) {
-      container.innerHTML = '<p>Още няма качени снимки в галерията.</p>';
-      return;
-    }
-
-    const items = await Promise.all(files.map(async file => {
-      const text = await fetch(file.download_url).then(r => r.text());
-      const getField = (name) => {
-        const match = text.match(new RegExp(`^${name}:\\s*(.+)$`, 'm'));
-        return match ? match[1].replace(/^["']|["']$/g, '').trim() : '';
-      };
-      return {
-        title: getField('title'),
-        image: getField('image'),
-        date: getField('date')
-      };
-    }));
-
-    items.sort((a, b) => new Date(b.date) - new Date(a.date));
-
-    container.innerHTML = items.map(item => `
-      <div class="card gallery-item">
-        ${item.image ? `<img src="${item.image}" alt="${item.title}" class="gallery-photo">` : ''}
-        <div class="gallery-caption">${item.title || 'Без заглавие'}</div>
-      </div>
-    `).join('');
-  } catch (err) {
-    container.innerHTML = '<p>Възникна грешка при зареждането на галерията.</p>';
-  }
-})();
-</script>
 </body>
-</html>
 </html>
