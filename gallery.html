@@ -6,117 +6,21 @@
   <title>Галерия | Fishing Full-Pull</title>
   <link rel="stylesheet" href="style.css" />
   <style>
-    .gallery-page {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 32px 20px 64px;
-    }
-    .gallery-page h1 {
-      margin: 0 0 20px;
-      font-size: 28px;
-      color: #f97316;
-    }
-    #cms-gallery {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-      gap: 18px;
-      align-items: start;
-    }
-    .gallery-card {
-      background: #171a21;
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 12px;
-      overflow: hidden;
-      cursor: pointer;
-      transition: transform 0.18s ease, border-color 0.18s ease;
-    }
-    .gallery-card:hover {
-      transform: translateY(-3px);
-      border-color: #f97316;
-    }
-    .gallery-thumb-wrap {
-      width: 100%;
-      aspect-ratio: 4 / 3;
-      overflow: hidden;
-      background: #0f1116;
-    }
-    .gallery-photo {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-    .gallery-body {
-      padding: 12px 14px;
-    }
-    .gallery-date {
-      display: block;
-      font-size: 12px;
-      color: #9ca3af;
-      margin-bottom: 4px;
-    }
-    .gallery-title {
-      margin: 0;
-      font-size: 15px;
-      color: #f3f4f6;
-      line-height: 1.35;
-    }
-    .gallery-empty {
-      color: #9ca3af;
-      font-size: 15px;
-    }
-    #gallery-lightbox {
-      display: none;
-      position: fixed;
-      inset: 0;
-      z-index: 2147483640;
-      background: rgba(0, 0, 0, 0.88);
-      align-items: center;
-      justify-content: center;
-      padding: 24px;
-    }
-    #gallery-lightbox.open {
-      display: flex;
-    }
-    .lb-box {
-      position: relative;
-      max-width: 960px;
-      width: 100%;
-      background: #14171d;
-      border: 1px solid rgba(249, 115, 22, 0.5);
-      border-radius: 12px;
-      padding: 16px;
-      text-align: center;
-    }
-    .lb-box img {
-      max-width: 100%;
-      max-height: 75vh;
-      object-fit: contain;
-      border-radius: 8px;
-      display: block;
-      margin: 0 auto 12px;
-    }
-    .lb-title {
-      margin: 0 0 4px;
-      color: #fff;
-      font-size: 18px;
-    }
-    .lb-date {
-      color: #fb923c;
-      font-size: 13px;
-    }
-    .lb-close {
-      position: absolute;
-      top: 10px;
-      right: 12px;
-      background: #232730;
-      color: #fff;
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      border-radius: 8px;
-      padding: 4px 10px;
-      font-size: 16px;
-      cursor: pointer;
-    }
+    .gallery-page { max-width: 1200px; margin: 0 auto; padding: 32px 20px 64px; }
+    .gallery-page h1 { margin: 0 0 20px; font-size: 28px; color: #f97316; }
+    #cms-gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 18px; }
+    .gallery-card { background: #171a21; border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; overflow: hidden; cursor: pointer; }
+    .gallery-thumb-wrap { width: 100%; aspect-ratio: 4 / 3; overflow: hidden; background: #0f1116; }
+    .gallery-photo { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .gallery-body { padding: 12px 14px; }
+    .gallery-date { display: block; font-size: 12px; color: #9ca3af; margin-bottom: 4px; }
+    .gallery-title { margin: 0; font-size: 15px; color: #f3f4f6; }
+    .gallery-msg { color: #9ca3af; }
+    #gallery-lightbox { display: none; position: fixed; inset: 0; z-index: 2147483640; background: rgba(0,0,0,0.88); align-items: center; justify-content: center; padding: 24px; }
+    #gallery-lightbox.open { display: flex; }
+    .lb-box { position: relative; max-width: 960px; width: 100%; background: #14171d; border: 1px solid rgba(249,115,22,0.5); border-radius: 12px; padding: 16px; text-align: center; }
+    .lb-box img { max-width: 100%; max-height: 75vh; object-fit: contain; border-radius: 8px; display: block; margin: 0 auto 12px; }
+    .lb-close { position: absolute; top: 10px; right: 12px; background: #232730; color: #fff; border: 1px solid rgba(255,255,255,0.2); border-radius: 8px; padding: 4px 10px; cursor: pointer; }
   </style>
 </head>
 <body>
@@ -136,13 +40,12 @@
   <main class="gallery-page">
     <h1>Галерия</h1>
     <div id="cms-gallery"></div>
-
-    <div id="gallery-lightbox" aria-hidden="true">
+    <div id="gallery-lightbox">
       <div class="lb-box">
-        <button type="button" class="lb-close" id="lb-close" aria-label="Затвори">✕</button>
+        <button type="button" class="lb-close" id="lb-close">✕</button>
         <img id="lb-img" src="" alt="" />
-        <h2 class="lb-title" id="lb-title"></h2>
-        <span class="lb-date" id="lb-date"></span>
+        <h2 id="lb-title" style="color:#fff;margin:0 0 4px;"></h2>
+        <span id="lb-date" style="color:#fb923c;font-size:13px;"></span>
       </div>
     </div>
   </main>
@@ -151,60 +54,36 @@
   <script>
     (function () {
       const API_URL = "https://api.github.com/repos/padre-nikard/fishingfullpull/contents/content/gallery";
-      let isLoading = false;
 
-      function formatDateBg(raw) {
+      function cleanImg(raw) {
         if (!raw) return "";
-        const d = new Date(raw);
-        if (Number.isNaN(d.getTime())) return raw;
-        return d.toLocaleDateString("bg-BG", { day: "2-digit", month: "long", year: "numeric" });
-      }
-
-      function setupLightbox() {
-        const lb = document.getElementById("gallery-lightbox");
-        const closeBtn = document.getElementById("lb-close");
-        if (!lb || !closeBtn || lb.dataset.bound) return;
-        lb.dataset.bound = "1";
-
-        closeBtn.addEventListener("click", () => lb.classList.remove("open"));
-        lb.addEventListener("click", (e) => {
-          if (e.target === lb) lb.classList.remove("open");
-        });
+        const v = raw.trim().replace(/^["']|["']$/g, "");
+        if (v.startsWith("http")) return v;
+        return v.replace(/^\/+/, "");
       }
 
       async function loadGallery() {
         const container = document.getElementById("cms-gallery");
-        if (!container || isLoading) return;
-
-        isLoading = true;
-        setupLightbox();
-        container.innerHTML = '<p class="gallery-empty">Зареждане на галерията...</p>';
+        if (!container) return;
+        container.innerHTML = '<p class="gallery-msg">Зареждане...</p>';
 
         try {
           const res = await fetch(API_URL, { cache: "no-store" });
-          if (!res.ok) {
-            container.innerHTML = '<p class="gallery-empty">Още няма качени снимки в галерията.</p>';
-            return;
-          }
-
+          if (!res.ok) throw new Error("api");
           const files = (await res.json()).filter((f) => f.name && f.name.endsWith(".md"));
           if (!files.length) {
-            container.innerHTML = '<p class="gallery-empty">Още няма качени снимки в галерията.</p>';
+            container.innerHTML = '<p class="gallery-msg">Няма качени снимки.</p>';
             return;
           }
 
           const items = await Promise.all(
-            files.map(async (file) => {
-              const text = await fetch(file.download_url).then((r) => r.text());
-              const getField = (name) => {
-                const match = text.match(new RegExp(`^${name}:\\s*(.+)$`, "m"));
-                return match ? match[1].replace(/^["']|["']$/g, "").trim() : "";
+            files.map(async (f) => {
+              const txt = await fetch(f.download_url).then((r) => r.text());
+              const get = (k) => {
+                const m = txt.match(new RegExp(`^${k}:\\s*(.+)$`, "m"));
+                return m ? m[1].trim().replace(/^["']|["']$/g, "") : "";
               };
-              return {
-                title: getField("title"),
-                image: getField("image"),
-                date: getField("date")
-              };
+              return { title: get("title"), image: cleanImg(get("image")), date: get("date") };
             })
           );
 
@@ -212,63 +91,48 @@
           container.innerHTML = "";
 
           items.forEach((item) => {
+            if (!item.image) return;
             const card = document.createElement("article");
             card.className = "gallery-card";
-
-            const formattedDate = formatDateBg(item.date);
-            const imgSrc = item.image
-              ? item.image.startsWith("/") || item.image.startsWith("http")
-                ? item.image
-                : "/" + item.image
+            const dText = item.date && !Number.isNaN(new Date(item.date).getTime())
+              ? new Date(item.date).toLocaleDateString("bg-BG", { day: "2-digit", month: "long", year: "numeric" })
               : "";
-
             card.innerHTML = `
-              <div class="gallery-thumb-wrap">
-                ${imgSrc ? `<img src="${imgSrc}" alt="${item.title || "Снимка"}" class="gallery-photo" loading="lazy" />` : ""}
-              </div>
+              <div class="gallery-thumb-wrap"><img src="${item.image}" alt="${item.title || "Снимка"}" class="gallery-photo" /></div>
               <div class="gallery-body">
-                ${formattedDate ? `<span class="gallery-date">${formattedDate}</span>` : ""}
+                ${dText ? `<span class="gallery-date">${dText}</span>` : ""}
                 <h3 class="gallery-title">${item.title || "Без заглавие"}</h3>
               </div>
             `;
-
             card.addEventListener("click", () => {
-              const lb = document.getElementById("gallery-lightbox");
-              const lbImg = document.getElementById("lb-img");
-              const lbTitle = document.getElementById("lb-title");
-              const lbDate = document.getElementById("lb-date");
-              if (!lb || !lbImg || !lbTitle || !lbDate) return;
-
-              lbImg.src = imgSrc;
-              lbTitle.textContent = item.title || "Без заглавие";
-              lbDate.textContent = formattedDate;
-              lbDate.style.display = formattedDate ? "inline-block" : "none";
-              lb.classList.add("open");
+              document.getElementById("lb-img").src = item.image;
+              document.getElementById("lb-title").textContent = item.title || "Без заглавие";
+              document.getElementById("lb-date").textContent = dText;
+              document.getElementById("gallery-lightbox").classList.add("open");
             });
-
             container.appendChild(card);
           });
+
+          if (!container.children.length) {
+            container.innerHTML = '<p class="gallery-msg">Няма валидни снимки.</p>';
+          }
         } catch (_) {
-          container.innerHTML = '<p class="gallery-empty">Възникна грешка при зареждането на галерията.</p>';
-        } finally {
-          isLoading = false;
+          container.innerHTML = '<p class="gallery-msg">Не успях да заредя галерията.</p>';
         }
       }
 
-      if (!window.__ffpGalleryPageListener) {
-        window.__ffpGalleryPageListener = true;
-        document.addEventListener("ffp:pagechange", (e) => {
-          if (e.detail && e.detail.pathname && e.detail.pathname.includes("gallery")) {
-            loadGallery();
-          }
-        });
+      const lb = document.getElementById("gallery-lightbox");
+      const closeBtn = document.getElementById("lb-close");
+      if (lb && closeBtn && !closeBtn.dataset.b) {
+        closeBtn.dataset.b = "1";
+        closeBtn.onclick = () => lb.classList.remove("open");
+        lb.onclick = (e) => { if (e.target === lb) lb.classList.remove("open"); };
       }
 
-      if (document.readyState === "loading") {
-        document.addEventListener("DOMContentLoaded", loadGallery, { once: true });
-      } else {
-        loadGallery();
-      }
+      document.addEventListener("ffp:pagechange", (e) => {
+        if (e.detail && e.detail.pathname && e.detail.pathname.includes("gallery")) loadGallery();
+      });
+      loadGallery();
     })();
   </script>
   <script src="radio-player.js"></script>
